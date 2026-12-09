@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The length-zero values are the stated indicator. At height zero the guarded up-step term is zero.",
+      "clause": "motzkin-moments",
+      "conclusion": "The recurrence produces the polynomial M_{n,k}(t) from (1.1).",
+      "definitions": "The terms count paths ending with an up, horizontal, or down step. The inner polynomial variable is the horizontal weight t.",
+      "dependencies": "Nat recursion and the ring ℤ[t].",
+      "hypotheses": "All vertices have nonnegative height. Each up or down step has weight one.",
+      "nonvacuity": "The first row is 1,0,… and the length-one row is t,1,0,… .",
+      "quantifiers": "The length n and endpoint height k range over natural numbers.",
+      "scope_and_credit": "Johann Cigler, arXiv:2204.09910v4, §1, (1.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size-zero matrix has determinant one. Shift zero is defined, and the question concerns positive shifts.",
+      "clause": "hankel-series",
+      "conclusion": "The Hankel matrix and its formal generating series have the coefficients in (1.4) and (1.23).",
+      "definitions": "Fin n starts at zero. The (i,j) entry has moment index m+i+j. PowerSeries.mk in the target uses this determinant at coefficient n.",
+      "dependencies": "Mathlib finite matrices, determinants and formal power series.",
+      "hypotheses": "The moments use a single indeterminate horizontal weight.",
+      "nonvacuity": "The size-one determinant is M_{m,k}(t).",
+      "quantifiers": "Every natural column k, shift m, and size n has a determinant.",
+      "scope_and_credit": "Johann Cigler, arXiv:2204.09910v4, §1, (1.4), (1.12), and (1.23).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product range makes both natural subtractions exact. The even-m midpoint uses the degree-(k+1) factor. The k=0 normalization agrees with (1.19).",
+      "clause": "lucas-factors-and-product",
+      "conclusion": "The factor index is (k+1)(m−2j) and its exponent is 1+j(m−j) as in (1.30).",
+      "definitions": "The seeds are 2 and t, and the recurrence is L_{r+2}=tL_{r+1}−L_r. The factors are 1−e_k x^(k+1) at r=0 and 1−e_k L_r(t) x^(k+1)+x^(2(k+1)) at r>0.",
+      "dependencies": "Nat.choose, natural powers, finite products and polynomial coefficient embedding.",
+      "hypotheses": "The coefficient ring has indeterminate t and the outer polynomial variable is x.",
+      "nonvacuity": "At k=0 and m=1, Q=1−tx+x². Every factor has constant coefficient one.",
+      "quantifiers": "The Lucas index r is natural. The product includes j=0 through floor(m/2).",
+      "scope_and_credit": "Cigler v4, (1.16), (1.19), (1.26), (1.28) and (1.30). For k≥1 the two sign exponents differ by the odd integer 2k−1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "R has constant coefficient one by the empty determinant, so natDegree is the ordinary degree even when it is zero. Counting the linear or quadratic factors and their multiplicities gives degree_x Q=(k+1)(m+1+choose(m+1,3)).",
+      "clause": "numerator-and-degree",
+      "conclusion": "The equality fixes the numerator uniquely. The required natural degree is choose(m+1,3)+k·(choose(m,1)+choose(m,2)+choose(m,3)).",
+      "definitions": "The polynomial embeddings into ℤ[t][[x]] and PowerSeries.mk express R=QD coefficientwise.",
+      "dependencies": "Injective polynomial coercion, power-series multiplication and the definition of Q.",
+      "hypotheses": "Q is the specified product, with constant coefficient one.",
+      "nonvacuity": "At k=0,m=1, Cigler’s (1.13) gives R=1, with degree zero.",
+      "quantifiers": "For each natural k and positive m the predicate quantifies over R in ℤ[t][x].",
+      "scope_and_credit": "Cigler proposed the representation and numerator degree in (1.30). TrureTuring’s fixed CiglerMotzkinColumn.result supplies both in this range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dossier includes k=0. The separate zero-shift identities (1.12) and (1.26) have numerator one.",
+      "clause": "relative-primality",
+      "conclusion": "All common divisors of the specified numerator and denominator in ℤ[t][x] are units.",
+      "definitions": "Mathlib IsRelPrime R Q asks for IsUnit d for each d dividing both R and Q.",
+      "dependencies": "The preceding definitions and Mathlib Algebra.Divisibility.Units.",
+      "hypotheses": "The same existential witness R satisfies the fixed series identity and degree before relative primality is imposed.",
+      "nonvacuity": "The positive shifts permit positive-degree factors and repeated multiplicities. For m=2 the middle factor is squared.",
+      "quantifiers": "The question covers all k≥0 and m≥1 with t indeterminate.",
+      "scope_and_credit": "The relative-primality question is in the TrureTuring dossier at 150fa8326d7ceb83d193426db10090878718f520, Triage, lines 65–66. The earlier TrureTuring theorem covers the two preceding conjuncts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k=0 factor sign is e_0=1. The zero-shift denominator has one factor with exponent one.",
+      "clause": "domain-and-boundaries",
+      "conclusion": "The sign convention, middle factor and positive-shift guard agree with the frozen bilingual statement and the dossier.",
+      "definitions": "ℤ[X] holds the weight t. The outer polynomial and series variables represent x.",
+      "dependencies": "Cigler v4 §1, the dossier’s explicit scope, and Mathlib polynomials and series.",
+      "hypotheses": "The question takes place over the generic coefficient ring with no specialization of t.",
+      "nonvacuity": "Both parity cases for m and all natural columns are in the domain at positive shifts.",
+      "quantifiers": "k, m and the polynomial and series indices are natural numbers.",
+      "scope_and_credit": "The zero-shift column formula is credited by Cigler to Theorem 1 of his joint work with Christian Krattenthaler.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "67e5b1ca02e9a3a4a791895219a76cb87052370e06310191f099c066116c4a47",
+  "repository": "lean4human/L4H-20261209-024920-1442-CiglerMotzkinColumnHankelDenominatorSharpness",
+  "reviewer_operation": "site-review-Y1LMoviFT8e8dmSlOyLHk7wOLp2putrSDPBDIOqqkuc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned dossier explicitly asks whether the exponents displayed in (1.30) are reduced, equivalently whether its numerator is coprime to its denominator. Cigler’s fixed v4 supplies the path weights, Hankel construction, Lucas normalization, factorization and degree of the numerator. The frozen manuscript, both languages in the accepted request and the frozen formal target agree in the coefficient ring, quantifiers, product, degree and unit-divisor conclusion. The formal target and portal preparation match the accepted Lean bytes and target digest. Lean 4.35.0 elaborates the frozen target. A separate Lean check binds the fixed TrureTuring representation and degree theorem to the definitions in that target. The site already has the Conjecture 1.3 representation-and-degree question at L4H-20261209-020953-1403-CiglerMotzkinColumnHankelConjecture13, with its original positive-column scope. Its checked target has only the series identity and degree.",
+  "source_digest": "b0c384227a0248137275d7171caa73ed995a77b4646bddb1c7323f4d8a033e5b",
+  "target_id": "proposition"
+}
