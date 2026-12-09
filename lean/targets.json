@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-024920-1442-CiglerMotzkinColumnHankelDenominatorSharpness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For nonnegative integers $n,k$, let $M_{n,k}(t)$ be the sum of weights of Motzkin paths from $(0,0)$ to $(n,k)$ that stay on or above the horizontal axis. The steps $(1,1)$ and $(1,-1)$ have weight $1$, and every horizontal step $(1,0)$ has weight $t$. A path has weight equal to the product of its step weights. Use $M_{0,k}(t)=[k=0]$ and $M_{n,k}(t)=0$ for $k<0$.\n\nFor $k,m\\ge 0$ put\n$$\nd_m^{(k)}(n,t)=\\det\\bigl(M_{m+i+j,k}(t)\\bigr)_{0\\le i,j<n},\n\\qquad D_m^{(k)}(x,t)=\\sum_{n\\ge 0}d_m^{(k)}(n,t)x^n,\n$$\nwhere $d_m^{(k)}(0,t)=1$. Let $L_0=2$, $L_1=t$, and $L_{r+2}=tL_{r+1}-L_r$ for $r\\ge 0$. With $s=k+1$ and $e_k=(-1)^{\\binom{k+1}{2}}$, define the factors of (1.28) by\n$$\nA_{k,0}=1-e_kx^s,\\qquad\nA_{k,r}=1-e_k L_r(t)x^s+x^{2s}\\quad(r>0),\n\\qquad Q_{k,m}=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{k,s(m-2j)}^{1+j(m-j)}.\n$$\nFor each $k\\ge 0$ and $m\\ge 1$, let $R_{k,m}\\in\\mathbb Z[t][x]$ be the numerator in (1.30), uniquely specified by $Q_{k,m}D_m^{(k)}=R_{k,m}$. Both $Q_{k,m}$ and $R_{k,m}$ have constant coefficient $1$ in $x$, and their degrees in $x$ are\n$$\n\\deg_x Q_{k,m}=(k+1)\\left(m+1+\\binom{m+1}{3}\\right),\n\\qquad\n\\deg_x R_{k,m}=\\binom{m+1}{3}+k\\left(\\binom m1+\\binom m2+\\binom m3\\right).\n$$\nFor every $k\\ge 0$ and $m\\ge 1$, is every common divisor of $R_{k,m}$ and $Q_{k,m}$ in $\\mathbb Z[t][x]$ a unit?",
+          "title": "Sharpness of the Denominator in Cigler’s Motzkin-Column Hankel Formula",
+          "value": "Relative primality determines whether every factor in the displayed denominator is needed with its full multiplicity over the generic coefficient ring."
+        },
+        "zh": {
+          "statement": "对非负整数 $n,k$，令 $M_{n,k}(t)$ 为从 $(0,0)$ 到 $(n,k)$ 且始终位于横轴上或横轴上方的 Motzkin 路径的权重之和。上步 $(1,1)$ 与下步 $(1,-1)$ 的权重为 $1$，每个水平步 $(1,0)$ 的权重为 $t$。路径的权重为各步权重之积。取 $M_{0,k}(t)=[k=0]$，且当 $k<0$ 时取 $M_{n,k}(t)=0$。\n\n对 $k,m\\ge 0$ 定义\n$$\nd_m^{(k)}(n,t)=\\det\\bigl(M_{m+i+j,k}(t)\\bigr)_{0\\le i,j<n},\n\\qquad D_m^{(k)}(x,t)=\\sum_{n\\ge 0}d_m^{(k)}(n,t)x^n,\n$$\n并取空行列式 $d_m^{(k)}(0,t)=1$。令 $L_0=2$、$L_1=t$，且对 $r\\ge 0$ 令 $L_{r+2}=tL_{r+1}-L_r$。记 $s=k+1$、$e_k=(-1)^{\\binom{k+1}{2}}$，将式 (1.28) 的因子写成\n$$\nA_{k,0}=1-e_kx^s,\\qquad\nA_{k,r}=1-e_k L_r(t)x^s+x^{2s}\\quad(r>0),\n\\qquad Q_{k,m}=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{k,s(m-2j)}^{1+j(m-j)}.\n$$\n对每个 $k\\ge 0$ 和 $m\\ge 1$，令 $R_{k,m}\\in\\mathbb Z[t][x]$ 为式 (1.30) 中由 $Q_{k,m}D_m^{(k)}=R_{k,m}$ 唯一确定的分子。$Q_{k,m}$ 与 $R_{k,m}$ 关于 $x$ 的常数项均为 $1$，次数分别为\n$$\n\\deg_x Q_{k,m}=(k+1)\\left(m+1+\\binom{m+1}{3}\\right),\n\\qquad\n\\deg_x R_{k,m}=\\binom{m+1}{3}+k\\left(\\binom m1+\\binom m2+\\binom m3\\right).\n$$\n是否对每个 $k\\ge 0$ 和 $m\\ge 1$，$R_{k,m}$ 与 $Q_{k,m}$ 在 $\\mathbb Z[t][x]$ 中的每个公因子都是单位？",
+          "title": "Cigler 的 Motzkin 三角形列 Hankel 公式中的分母锐性",
+          "value": "互素性决定了在以不定元 t 为权重时，给定分母中每个因子的重数是否都已达到最小分母所需的重数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "TrureTuring"
+        ],
+        "locator": "TrureTuring Problems/cigler-motzkin-column-hankel.md, Triage, Open, lines 65–66, at 150fa8326d7ceb83d193426db10090878718f520. The formula under study is Johann Cigler, arXiv:2204.09910v4, §1, p. 7, (1.30).",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler proposed the fraction and numerator degree in Conjecture 1.3. The fixed TrureTuring theorem CiglerMotzkinColumn.result establishes these for all nonnegative columns at positive shifts. The zero-shift formula (1.26) is attributed by Cigler to Theorem 1 of his joint work with Christian Krattenthaler. The dossier explicitly asks the further relative-primality question.",
+        "revision": "243cdfdc60e922462a205978f94d7f0b6f8b39da",
+        "sha256": "b0c384227a0248137275d7171caa73ed995a77b4646bddb1c7323f4d8a033e5b"
+      },
+      "state": "preparing",
+      "target_digest": "33e445e8a7e8a43c8830bf5b3104454f59f496cfacf9b771afde10bbca82ff7e"
+    }
+  }
 }
