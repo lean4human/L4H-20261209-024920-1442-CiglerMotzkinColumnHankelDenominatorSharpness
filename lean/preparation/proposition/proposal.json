@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonnegative integers $n,k$, let $M_{n,k}(t)$ be the sum of weights of Motzkin paths from $(0,0)$ to $(n,k)$ that stay on or above the horizontal axis. The steps $(1,1)$ and $(1,-1)$ have weight $1$, and every horizontal step $(1,0)$ has weight $t$. A path has weight equal to the product of its step weights. Use $M_{0,k}(t)=[k=0]$ and $M_{n,k}(t)=0$ for $k<0$.",
+      "id": "motzkin-moments",
+      "lean_fragment": "noncomputable def ciglerColumnMoment : ℕ → ℕ → ℤ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      (if k = 0 then 0 else ciglerColumnMoment n (k - 1)) +\n        Polynomial.X * ciglerColumnMoment n k + ciglerColumnMoment n (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k,m\\ge 0$ put\n$$\nd_m^{(k)}(n,t)=\\det\\bigl(M_{m+i+j,k}(t)\\bigr)_{0\\le i,j<n},\n\\qquad D_m^{(k)}(x,t)=\\sum_{n\\ge 0}d_m^{(k)}(n,t)x^n,\n$$\nwhere $d_m^{(k)}(0,t)=1$.",
+      "id": "hankel-series",
+      "lean_fragment": "/-- The determinant in (1.4), including the empty determinant. -/\nnoncomputable def ciglerColumnHankel (k m n : ℕ) : ℤ[X] :=\n  (Matrix.of fun i j : Fin n => ciglerColumnMoment (m + i.val + j.val) k).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L_0=2$, $L_1=t$, and $L_{r+2}=tL_{r+1}-L_r$ for $r\\ge 0$. With $s=k+1$ and $e_k=(-1)^{\\binom{k+1}{2}}$, define the factors of (1.28) by\n$$\nA_{k,0}=1-e_kx^s,\\qquad\nA_{k,r}=1-e_k L_r(t)x^s+x^{2s}\\quad(r>0),\n\\qquad Q_{k,m}=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{k,s(m-2j)}^{1+j(m-j)}.\n$$",
+      "id": "lucas-factors-and-product",
+      "lean_fragment": "/-- The Lucas polynomials of (1.16) in the coefficient variable t. -/\nnoncomputable def ciglerColumnLucas : ℕ → ℤ[X]\n  | 0 => 2\n  | 1 => Polynomial.X\n  | r + 2 => Polynomial.X * ciglerColumnLucas (r + 1) - ciglerColumnLucas r\n\n/-- The two cases in (1.28), with the sign written as in (1.26). -/\nnoncomputable def ciglerColumnFactor (k r : ℕ) : (ℤ[X])[X] :=\n  let e : ℤ[X] := (-1) ^ (k + 1).choose 2\n  if r = 0 then 1 - Polynomial.C e * Polynomial.X ^ (k + 1)\n  else 1 - Polynomial.C (e * ciglerColumnLucas r) * Polynomial.X ^ (k + 1) +\n    Polynomial.X ^ (2 * (k + 1))\n\n/-- The denominator in (1.30), of x-degree (k + 1) * (m + 1 + (m + 1).choose 3). -/\nnoncomputable def ciglerColumnDenominator (k m : ℕ) : (ℤ[X])[X] :=\n  ∏ j ∈ Finset.range (m / 2 + 1),\n    ciglerColumnFactor k ((k + 1) * (m - 2 * j)) ^ (1 + j * (m - j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k\\ge 0$ and $m\\ge 1$, let $R_{k,m}\\in\\mathbb Z[t][x]$ be the numerator in (1.30), uniquely specified by $Q_{k,m}D_m^{(k)}=R_{k,m}$. Both $Q_{k,m}$ and $R_{k,m}$ have constant coefficient $1$ in $x$, and their degrees in $x$ are\n$$\n\\deg_x Q_{k,m}=(k+1)\\left(m+1+\\binom{m+1}{3}\\right),\n\\qquad\n\\deg_x R_{k,m}=\\binom{m+1}{3}+k\\left(\\binom m1+\\binom m2+\\binom m3\\right).\n$$",
+      "id": "numerator-and-degree",
+      "lean_fragment": "  ∀ k m : ℕ, 1 ≤ m → ∃ R : (ℤ[X])[X],\n    (R : PowerSeries ℤ[X]) =\n        (ciglerColumnDenominator k m : PowerSeries ℤ[X]) *\n          PowerSeries.mk (ciglerColumnHankel k m) ∧\n      R.natDegree = (m + 1).choose 3 + k * (m.choose 1 + m.choose 2 + m.choose 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k\\ge 0$ and $m\\ge 1$, is every common divisor of $R_{k,m}$ and $Q_{k,m}$ in $\\mathbb Z[t][x]$ a unit?",
+      "id": "relative-primality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k m : ℕ, 1 ≤ m → ∃ R : (ℤ[X])[X],\n    (R : PowerSeries ℤ[X]) =\n        (ciglerColumnDenominator k m : PowerSeries ℤ[X]) *\n          PowerSeries.mk (ciglerColumnHankel k m) ∧\n      R.natDegree = (m + 1).choose 3 + k * (m.choose 1 + m.choose 2 + m.choose 3) ∧\n      IsRelPrime R (ciglerColumnDenominator k m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $t$ is an indeterminate and the identity is in $\\mathbb Z[t][[x]]$. The middle factor for even $m$ uses $A_{k,0}$. Cigler introduces the column series for $k>0$ at (1.23) after discussing $k=0$, and the dossier asks the sharpness question in its stated range $k\\ge 0$, $m\\ge 1$. Equations (1.12) and (1.26) give the zero-shift fraction with numerator $1$. For $k\\ge 1$ the sign $-e_k$ uses the odd difference $\\binom{k+1}{2}-\\binom{k-1}{2}=2k-1$, and at $k=0$ it gives the factors of (1.19).",
+      "id": "domain-and-boundaries",
+      "lean_fragment": "/-- The two cases in (1.28), with the sign written as in (1.26). -/\nnoncomputable def ciglerColumnFactor (k r : ℕ) : (ℤ[X])[X] :=\n  let e : ℤ[X] := (-1) ^ (k + 1).choose 2\n  if r = 0 then 1 - Polynomial.C e * Polynomial.X ^ (k + 1)\n  else 1 - Polynomial.C (e * ciglerColumnLucas r) * Polynomial.X ^ (k + 1) +\n    Polynomial.X ^ (2 * (k + 1))\n\n/-- The denominator in (1.30), of x-degree (k + 1) * (m + 1 + (m + 1).choose 3). -/\nnoncomputable def ciglerColumnDenominator (k m : ℕ) : (ℤ[X])[X] :=\n  ∏ j ∈ Finset.range (m / 2 + 1),\n    ciglerColumnFactor k ((k + 1) * (m - 2 * j)) ^ (1 + j * (m - j))\n\n/-- Denominator sharpness in the dossier's range k ≥ 0 and m ≥ 1.\nThe equality fixes the integral numerator and its coefficient of x^0 to one.\nRelative primality asks that every common divisor be a unit. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k m : ℕ, 1 ≤ m → ∃ R : (ℤ[X])[X],\n    (R : PowerSeries ℤ[X]) =\n        (ciglerColumnDenominator k m : PowerSeries ℤ[X]) *\n          PowerSeries.mk (ciglerColumnHankel k m) ∧\n      R.natDegree = (m + 1).choose 3 + k * (m.choose 1 + m.choose 2 + m.choose 3) ∧\n      IsRelPrime R (ciglerColumnDenominator k m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-243cdfdc60e922462a205978f94d7f0b6f8b39da",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for the exact numerator of Cigler’s fraction and its relative primality with the prescribed denominator over ℤ[t][x] in every nonnegative column and positive shift.",
+      "credit": "Johann Cigler proposed the fraction and numerator degree in arXiv:2204.09910v4, Conjecture 1.3, equation (1.30). The TrureTuring dossier at 150fa8326d7ceb83d193426db10090878718f520, Triage lines 65–66, asks the further relative-primality question. At the same revision CiglerMotzkinColumn.result proves the representation and degree. Cigler attributes the zero-shift evaluation to his joint work with Christian Krattenthaler.",
+      "motivation": "The prescribed denominator has factors with growing multiplicities. Relative primality asks whether the series needs each full multiplicity over the generic coefficient ring.",
+      "statement": "For nonnegative integers $n,k$, let $M_{n,k}(t)$ be the sum of weights of Motzkin paths from $(0,0)$ to $(n,k)$ that stay on or above the horizontal axis. The steps $(1,1)$ and $(1,-1)$ have weight $1$, and every horizontal step $(1,0)$ has weight $t$. A path has weight equal to the product of its step weights. Use $M_{0,k}(t)=[k=0]$ and $M_{n,k}(t)=0$ for $k<0$.\n\nFor $k,m\\ge 0$ put\n$$\nd_m^{(k)}(n,t)=\\det\\bigl(M_{m+i+j,k}(t)\\bigr)_{0\\le i,j<n},\n\\qquad D_m^{(k)}(x,t)=\\sum_{n\\ge 0}d_m^{(k)}(n,t)x^n,\n$$\nwhere $d_m^{(k)}(0,t)=1$. Let $L_0=2$, $L_1=t$, and $L_{r+2}=tL_{r+1}-L_r$ for $r\\ge 0$. With $s=k+1$ and $e_k=(-1)^{\\binom{k+1}{2}}$, define the factors of (1.28) by\n$$\nA_{k,0}=1-e_kx^s,\\qquad\nA_{k,r}=1-e_k L_r(t)x^s+x^{2s}\\quad(r>0),\n\\qquad Q_{k,m}=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{k,s(m-2j)}^{1+j(m-j)}.\n$$\nFor each $k\\ge 0$ and $m\\ge 1$, let $R_{k,m}\\in\\mathbb Z[t][x]$ be the numerator in (1.30), uniquely specified by $Q_{k,m}D_m^{(k)}=R_{k,m}$. Both $Q_{k,m}$ and $R_{k,m}$ have constant coefficient $1$ in $x$, and their degrees in $x$ are\n$$\n\\deg_x Q_{k,m}=(k+1)\\left(m+1+\\binom{m+1}{3}\\right),\n\\qquad\n\\deg_x R_{k,m}=\\binom{m+1}{3}+k\\left(\\binom m1+\\binom m2+\\binom m3\\right).\n$$\nFor every $k\\ge 0$ and $m\\ge 1$, is every common divisor of $R_{k,m}$ and $Q_{k,m}$ in $\\mathbb Z[t][x]$ a unit?",
+      "title": "Sharpness of the Denominator in Cigler’s Motzkin-Column Hankel Formula"
+    },
+    "zh": {
+      "contribution": "Lean 目标在 ℤ[t][x] 上刻画 Cigler 分式的分子及其与规定分母的互素性，覆盖所有非负列指标和正移位。",
+      "credit": "Johann Cigler 在 arXiv:2204.09910v4 的猜想 1.3 式 (1.30) 中提出分式表示和分子次数。TrureTuring 档案在固定提交 150fa8326d7ceb83d193426db10090878718f520 的 Triage 第 65–66 行提出进一步的互素性问题。同一提交的 CiglerMotzkinColumn.result 证明分式表示和分子次数。Cigler 将零移位求值归于他与 Christian Krattenthaler 的合著工作。",
+      "motivation": "给定分母各因子的重数随移位变化，互素性确定通用系数环上的生成函数是否需要每个因子的全部重数。",
+      "statement": "对非负整数 $n,k$，令 $M_{n,k}(t)$ 为从 $(0,0)$ 到 $(n,k)$ 且始终位于横轴上或横轴上方的 Motzkin 路径的权重之和。上步 $(1,1)$ 与下步 $(1,-1)$ 的权重为 $1$，每个水平步 $(1,0)$ 的权重为 $t$。路径的权重为各步权重之积。取 $M_{0,k}(t)=[k=0]$，且当 $k<0$ 时取 $M_{n,k}(t)=0$。\n\n对 $k,m\\ge 0$ 定义\n$$\nd_m^{(k)}(n,t)=\\det\\bigl(M_{m+i+j,k}(t)\\bigr)_{0\\le i,j<n},\n\\qquad D_m^{(k)}(x,t)=\\sum_{n\\ge 0}d_m^{(k)}(n,t)x^n,\n$$\n并取空行列式 $d_m^{(k)}(0,t)=1$。令 $L_0=2$、$L_1=t$，且对 $r\\ge 0$ 令 $L_{r+2}=tL_{r+1}-L_r$。记 $s=k+1$、$e_k=(-1)^{\\binom{k+1}{2}}$，将式 (1.28) 的因子写成\n$$\nA_{k,0}=1-e_kx^s,\\qquad\nA_{k,r}=1-e_k L_r(t)x^s+x^{2s}\\quad(r>0),\n\\qquad Q_{k,m}=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{k,s(m-2j)}^{1+j(m-j)}.\n$$\n对每个 $k\\ge 0$ 和 $m\\ge 1$，令 $R_{k,m}\\in\\mathbb Z[t][x]$ 为式 (1.30) 中由 $Q_{k,m}D_m^{(k)}=R_{k,m}$ 唯一确定的分子。$Q_{k,m}$ 与 $R_{k,m}$ 关于 $x$ 的常数项均为 $1$，次数分别为\n$$\n\\deg_x Q_{k,m}=(k+1)\\left(m+1+\\binom{m+1}{3}\\right),\n\\qquad\n\\deg_x R_{k,m}=\\binom{m+1}{3}+k\\left(\\binom m1+\\binom m2+\\binom m3\\right).\n$$\n是否对每个 $k\\ge 0$ 和 $m\\ge 1$，$R_{k,m}$ 与 $Q_{k,m}$ 在 $\\mathbb Z[t][x]$ 中的每个公因子都是单位？",
+      "title": "Cigler 的 Motzkin 三角形列 Hankel 公式中的分母锐性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-024920-1442-CiglerMotzkinColumnHankelDenominatorSharpness",
+  "review_scope": {
+    "boundary_cases": "The empty determinant fixes the numerator constant term. The midpoint uses the r=0 factor when m is even. Equations (1.12) and (1.26) handle the zero shift.",
+    "correspondence": {
+      "conclusion": "The uniquely specified numerator has the stated degree and every common divisor with the prescribed denominator is a unit.",
+      "correspondence": "The natural indices and guard reproduce the domain and boundaries. The power-series equation represents the fraction with unit constant denominator. IsRelPrime expresses the common-divisor question in the outer integer polynomial ring.",
+      "definitions": "The last-step Motzkin recurrence, shifted Hankel determinant, Lucas recurrence, parity sign and both denominator factors agree with (1.1), (1.4), (1.16), (1.26) and (1.28).",
+      "hypotheses": "The variables t and x are indeterminate, the column is nonnegative and the shift is positive.",
+      "reviewer": "site-review-Y1LMoviFT8e8dmSlOyLHk7wOLp2putrSDPBDIOqqkuc",
+      "scope": "The dossier’s range includes the uniform-weight zero column. Conjecture 1.3 supplies the fraction under study. The boundary-weighted zero-column sharpness question for (2.3) varies two weights and has a different target.",
+      "source_statement": "TrureTuring, Problems/cigler-motzkin-column-hankel.md, Triage lines 65–66 at 150fa8326d7ceb83d193426db10090878718f520, concerning Johann Cigler’s arXiv:2204.09910v4 §1, p. 7, (1.30)."
+    },
+    "dependencies": "Cigler v4 §1, the fixed dossier, the fixed representation theorem, and Mathlib polynomials, power series, determinants and relative primality.",
+    "domains": "Both R and Q lie in ℤ[t][x]. The defining identity lies in ℤ[t][[x]].",
+    "nonvacuity": "There are positive shifts in every natural column. Q has positive x-degree and can have repeated factors, beginning with m=2.",
+    "preparer": "site-publication-243cdfdc60e922462a205978f94d7f0b6f8b39da",
+    "reviewer": "site-review-Y1LMoviFT8e8dmSlOyLHk7wOLp2putrSDPBDIOqqkuc",
+    "source_sha256": "b0c384227a0248137275d7171caa73ed995a77b4646bddb1c7323f4d8a033e5b",
+    "target_digest": "33e445e8a7e8a43c8830bf5b3104454f59f496cfacf9b771afde10bbca82ff7e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "TrureTuring"
+    ],
+    "locator": "TrureTuring Problems/cigler-motzkin-column-hankel.md, Triage, Open, lines 65–66, at 150fa8326d7ceb83d193426db10090878718f520. The formula under study is Johann Cigler, arXiv:2204.09910v4, §1, p. 7, (1.30).",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler proposed the fraction and numerator degree in Conjecture 1.3. The fixed TrureTuring theorem CiglerMotzkinColumn.result establishes these for all nonnegative columns at positive shifts. The zero-shift formula (1.26) is attributed by Cigler to Theorem 1 of his joint work with Christian Krattenthaler. The dossier explicitly asks the further relative-primality question.",
+    "revision": "243cdfdc60e922462a205978f94d7f0b6f8b39da",
+    "sha256": "b0c384227a0248137275d7171caa73ed995a77b4646bddb1c7323f4d8a033e5b"
+  },
+  "source_digest": "b0c384227a0248137275d7171caa73ed995a77b4646bddb1c7323f4d8a033e5b",
+  "sources": {
+    "README.md": {
+      "sha256": "b0c384227a0248137275d7171caa73ed995a77b4646bddb1c7323f4d8a033e5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Divisibility.Units\nimport Mathlib.Algebra.Polynomial.Degree.Defs\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.PowerSeries.Basic\n\nopen scoped BigOperators Polynomial\n\n/-- Motzkin path weights from (1.1), with all horizontal steps weighted by t. -/\nnoncomputable def ciglerColumnMoment : ℕ → ℕ → ℤ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      (if k = 0 then 0 else ciglerColumnMoment n (k - 1)) +\n        Polynomial.X * ciglerColumnMoment n k + ciglerColumnMoment n (k + 1)\n\n/-- The determinant in (1.4), including the empty determinant. -/\nnoncomputable def ciglerColumnHankel (k m n : ℕ) : ℤ[X] :=\n  (Matrix.of fun i j : Fin n => ciglerColumnMoment (m + i.val + j.val) k).det\n\n/-- The Lucas polynomials of (1.16) in the coefficient variable t. -/\nnoncomputable def ciglerColumnLucas : ℕ → ℤ[X]\n  | 0 => 2\n  | 1 => Polynomial.X\n  | r + 2 => Polynomial.X * ciglerColumnLucas (r + 1) - ciglerColumnLucas r\n\n/-- The two cases in (1.28), with the sign written as in (1.26). -/\nnoncomputable def ciglerColumnFactor (k r : ℕ) : (ℤ[X])[X] :=\n  let e : ℤ[X] := (-1) ^ (k + 1).choose 2\n  if r = 0 then 1 - Polynomial.C e * Polynomial.X ^ (k + 1)\n  else 1 - Polynomial.C (e * ciglerColumnLucas r) * Polynomial.X ^ (k + 1) +\n    Polynomial.X ^ (2 * (k + 1))\n\n/-- The denominator in (1.30), of x-degree (k + 1) * (m + 1 + (m + 1).choose 3). -/\nnoncomputable def ciglerColumnDenominator (k m : ℕ) : (ℤ[X])[X] :=\n  ∏ j ∈ Finset.range (m / 2 + 1),\n    ciglerColumnFactor k ((k + 1) * (m - 2 * j)) ^ (1 + j * (m - j))\n\n/-- Denominator sharpness in the dossier's range k ≥ 0 and m ≥ 1.\nThe equality fixes the integral numerator and its coefficient of x^0 to one.\nRelative primality asks that every common divisor be a unit. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k m : ℕ, 1 ≤ m → ∃ R : (ℤ[X])[X],\n    (R : PowerSeries ℤ[X]) =\n        (ciglerColumnDenominator k m : PowerSeries ℤ[X]) *\n          PowerSeries.mk (ciglerColumnHankel k m) ∧\n      R.natDegree = (m + 1).choose 3 + k * (m.choose 1 + m.choose 2 + m.choose 3) ∧\n      IsRelPrime R (ciglerColumnDenominator k m)\n",
+    "state": "preparing",
+    "target_digest": "33e445e8a7e8a43c8830bf5b3104454f59f496cfacf9b771afde10bbca82ff7e"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "互素性决定了在以不定元 t 为权重时，给定分母中每个因子的重数是否都已达到最小分母所需的重数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty determinant fixes the numerator constant term. The midpoint uses the r=0 factor when m is even. Equations (1.12) and (1.26) handle the zero shift.",
+        "correspondence": {
+          "conclusion": "The uniquely specified numerator has the stated degree and every common divisor with the prescribed denominator is a unit.",
+          "correspondence": "The natural indices and guard reproduce the domain and boundaries. The power-series equation represents the fraction with unit constant denominator. IsRelPrime expresses the common-divisor question in the outer integer polynomial ring.",
+          "definitions": "The last-step Motzkin recurrence, shifted Hankel determinant, Lucas recurrence, parity sign and both denominator factors agree with (1.1), (1.4), (1.16), (1.26) and (1.28).",
+          "hypotheses": "The variables t and x are indeterminate, the column is nonnegative and the shift is positive.",
+          "reviewer": "site-review-Y1LMoviFT8e8dmSlOyLHk7wOLp2putrSDPBDIOqqkuc",
+          "scope": "The dossier’s range includes the uniform-weight zero column. Conjecture 1.3 supplies the fraction under study. The boundary-weighted zero-column sharpness question for (2.3) varies two weights and has a different target.",
+          "source_statement": "TrureTuring, Problems/cigler-motzkin-column-hankel.md, Triage lines 65–66 at 150fa8326d7ceb83d193426db10090878718f520, concerning Johann Cigler’s arXiv:2204.09910v4 §1, p. 7, (1.30)."
+        },
+        "dependencies": "Cigler v4 §1, the fixed dossier, the fixed representation theorem, and Mathlib polynomials, power series, determinants and relative primality.",
+        "domains": "Both R and Q lie in ℤ[t][x]. The defining identity lies in ℤ[t][[x]].",
+        "evidence": {
+          "audit_sha256": "1ec2eb814d72e63bfd515fd72e9862273f723a29a47052dbc288ebec527caa83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "67e5b1ca02e9a3a4a791895219a76cb87052370e06310191f099c066116c4a47"
+        },
+        "nonvacuity": "There are positive shifts in every natural column. Q has positive x-degree and can have repeated factors, beginning with m=2.",
+        "preparer": "site-publication-243cdfdc60e922462a205978f94d7f0b6f8b39da",
+        "reviewer": "site-review-Y1LMoviFT8e8dmSlOyLHk7wOLp2putrSDPBDIOqqkuc",
+        "source_sha256": "b0c384227a0248137275d7171caa73ed995a77b4646bddb1c7323f4d8a033e5b",
+        "target_digest": "33e445e8a7e8a43c8830bf5b3104454f59f496cfacf9b771afde10bbca82ff7e"
+      },
       "source": {
         "authors": [
           "TrureTuring"
@@ -34,7 +58,7 @@
         "revision": "243cdfdc60e922462a205978f94d7f0b6f8b39da",
         "sha256": "b0c384227a0248137275d7171caa73ed995a77b4646bddb1c7323f4d8a033e5b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "33e445e8a7e8a43c8830bf5b3104454f59f496cfacf9b771afde10bbca82ff7e"
     }
   }
